@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueueLab | One workload, two queues</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="queue.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">DATA STRUCTURES LAB</p>
+      <h1>QueueLab<span>.</span></h1>
+      <p class="intro">Same jobs. Different order. Step through a linked FIFO queue and a binary min-heap and see which job each one takes next.</p>
+    </header>
+    <section class="console" aria-label="Simulation controls">
+      <div class="actions">
+        <div class="picker"><label for="example">Workload</label>
+        <select id="example">
+          <option value="urgent">Urgent jobs &amp; a tie</option>
+          <option value="equal">All priorities tied</option>
+          <option value="singleton">One job, then empty</option>
+        </select></div>
+        <div class="buttons"><button id="step" type="button">Next step</button>
+        <button id="reset" type="button">Reset</button></div>
+      </div>
+      <ol id="jobs" class="queue" aria-label="Incoming jobs"></ol>
+      <p id="status" role="status" aria-atomic="true"></p>
+      <fieldset id="prediction" hidden>
+        <legend>Predict the next removal</legend>
+        <div class="predict-options">
+          <label for="pick-fifo">FIFO <select id="pick-fifo"></select></label>
+          <label for="pick-heap">Priority queue <select id="pick-heap"></select></label>
+        </div>
+        <p id="feedback" aria-live="polite"></p>
+      </fieldset>
+    </section>
+    <div class="boards">
+      <section class="board fifo" aria-labelledby="fifo-heading">
+        <p class="kicker">01 / LINKED NODES</p>
+        <h2 id="fifo-heading">FIFO queue</h2>
+        <p>The oldest waiting job goes first.</p>
+        <div class="meta"><span id="front">Front: —</span><span id="rear">Rear: —</span></div>
+        <ol id="fifo" class="queue linked" aria-label="FIFO nodes from front to rear"></ol>
+        <h3>Removed</h3><p id="fifo-out" class="output">—</p>
+      </section>
+      <section class="board heap" aria-labelledby="heap-heading">
+        <p class="kicker">02 / BINARY MIN-HEAP</p>
+        <h2 id="heap-heading">Priority queue</h2>
+        <p>Smaller number first. Ties keep arrival order.</p>
+        <h3>Tree</h3><div id="tree" aria-label="Heap tree"></div>
+        <h3>Backing array</h3><ol id="heap" class="queue" aria-label="Heap array in index order"></ol>
+        <h3>Removed</h3><p id="heap-out" class="output">—</p>
+      </section>
+    </div>
+    <section class="log" aria-labelledby="log-title">
+      <h2 id="log-title">Operation trace</h2>
+      <p>Each step shows the pointer changes or swaps it needed. These are operations, not a stopwatch.</p>
+      <ol id="trace" reversed></ol>
+    </section>
+  </main>
+</body>
+</html>
